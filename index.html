@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b17" />
+  <meta name="description" content="A quiet corner of the internet for fantasy stories, music, and poetry." />
+  <title>Evergrove — A home for imagined worlds</title>
+
+  <!-- CDN libraries: Tailwind CSS, Google Fonts, and Lucide icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 950: '#0b1411', 900: '#101b17', 800: '#172720', 700: '#22392d', 600: '#355541' },
+            moss: '#819777',
+            gold: '#d7b878',
+            parchment: '#f0e9d8'
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            sans: ['DM Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; --forest:#101b17; --panel:#172720; --gold:#d7b878; --cream:#f0e9d8; --muted:#aab6a8; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--forest); color:var(--cream); font-family:'DM Sans',sans-serif; }
+    ::selection { background:rgba(215,184,120,.35); color:#fff8e9; }
+    .grain:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; z-index:1; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode:soft-light; }
+    .hero-glow { background:radial-gradient(ellipse at 72% 48%, rgba(114,145,103,.22), transparent 48%), radial-gradient(ellipse at 12% 0%, rgba(215,184,120,.08), transparent 40%); }
+    .glass { background:rgba(21,39,30,.72); border:1px solid rgba(223,210,173,.16); box-shadow:0 24px 70px rgba(0,0,0,.23); backdrop-filter:blur(18px); }
+    .soft-border { border:1px solid rgba(223,210,173,.13); }
+    .eyebrow { letter-spacing:.22em; text-transform:uppercase; font-size:10px; font-weight:700; color:#c7b17f; }
+    .display-title { font-family:'Cormorant Garamond',serif; letter-spacing:-.035em; }
+    .gold-line { height:1px; background:linear-gradient(90deg, transparent, rgba(215,184,120,.55), transparent); }
+    .tree-art { filter:drop-shadow(0 14px 28px rgba(0,0,0,.2)); }
+    .float-one { animation:float 7s ease-in-out infinite; }
+    .float-two { animation:float 8s ease-in-out -2s infinite; }
+    .float-three { animation:float 9s ease-in-out -4s infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-11px)} }
+    .work-card { transition:transform .35s ease,border-color .35s ease,background .35s ease; }
+    .work-card:hover { transform:translateY(-5px); border-color:rgba(215,184,120,.4); background:rgba(32,52,40,.86); }
+    .category-card { transition:transform .3s ease, background .3s ease; }
+    .category-card:hover { transform:translateY(-4px); background:rgba(38,59,45,.9); }
+    .btn-primary { background:#d7b878; color:#18221a; transition:all .25s ease; }
+    .btn-primary:hover { background:#e7ca8f; transform:translateY(-2px); box-shadow:0 12px 28px rgba(215,184,120,.18); }
+    .btn-ghost { border:1px solid rgba(215,184,120,.35); color:#e6d7b4; transition:all .25s ease; }
+    .btn-ghost:hover { background:rgba(215,184,120,.1); border-color:rgba(215,184,120,.7); }
+    .filter-btn { color:#9eaa9d; border:1px solid transparent; transition:all .2s ease; }
+    .filter-btn.active,.filter-btn:hover { color:#e8d5ab; background:rgba(215,184,120,.09); border-color:rgba(215,184,120,.22); }
+    .modal-backdrop { background:rgba(4,10,7,.78); backdrop-filter:blur(10px); }
+    .modal-panel { animation:modalIn .22s ease-out; }
+    @keyframes modalIn { from{opacity:0;transform:translateY(10px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .input-dark { width:100%; background:#0e1914; color:#f0e9d8; border:1px solid rgba(223,210,173,.18); border-radius:12px; padding:12px 14px; outline:none; transition:border-color .2s,box-shadow .2s; }
+    .input-dark:focus { border-color:rgba(215,184,120,.7); box-shadow:0 0 0 3px rgba(215,184,120,.1); }
+    .input-dark::placeholder { color:#748276; }
+    .leaf-dash { width:34px; height:1px; background:#b69b61; display:inline-block; vertical-align:middle; }
+    .hide-scrollbar::-webkit-scrollbar { display:none; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Navigation -->
+  <header class="relative z-30 border-b border-white/[.06] bg-[#101b17]/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10" aria-label="Main navigation">
+      <a href="#home" class="flex items-center gap-3" aria-label="Evergrove home">
+        <span class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#d7b878]/40 bg-[#d7b878]/[.08] text-[#d7b878]">
+          <i data-lucide="trees" class="h-5 w-5"></i>
+        </span>
+        <span class="font-display text-[27px] font-semibold leading-none tracking-wide text-[#f0e9d8]">evergrove<span class="text-[#d7b878]">.</span></span>
+      </a>
+
+      <div class="hidden items-center gap-9 md:flex">
+        <a class="text-sm text-[#c1cabb] transition hover:text-[#e6c98d]" href="#discover">Discover</a>
+        <a class="text-sm text-[#c1cabb] transition hover:text-[#e6c98d]" href="#collections">Collections</a>
+        <a class="text-sm text-[#c1cabb] transition hover:text-[#e6c98d]" href="#about">Our grove</a>
+      </div>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <button id="loginBtn" class="rounded-full px-4 py-2 text-sm text-[#c1cabb] transition hover:text-white">Sign in</button>
+        <button data-open-upload class="btn-primary rounded-full px-5 py-2.5 text-sm font-semibold">Share your work <span class="ml-1">↗</span></button>
+      </div>
+
+      <button id="menuBtn" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#e9e0cc] md:hidden" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden border-t border-white/[.07] px-5 py-4 md:hidden">
+      <div class="flex flex-col gap-4 text-sm text-[#c1cabb]">
+        <a href="#discover">Discover</a><a href="#collections">Collections</a><a href="#about">Our grove</a>
+        <button data-open-upload class="btn-primary mt-1 rounded-full px-5 py-3 font-semibold">Share your work ↗</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="grain hero-glow relative isolate overflow-hidden">
+      <div class="absolute -left-40 top-28 h-96 w-96 rounded-full bg-[#365d42]/10 blur-3xl"></div>
+      <div class="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#b18b4f]/[.07] blur-3xl"></div>
+      <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-16 sm:px-8 md:pb-28 md:pt-24 lg:grid-cols-[.95fr_1.05fr] lg:gap-4 lg:px-10 lg:pt-28">
+        <div class="max-w-2xl">
+          <div class="mb-7 flex items-center gap-3"><span class="leaf-dash"></span><span class="eyebrow">A sanctuary for imagination</span></div>
+          <h1 class="display-title max-w-[650px] text-[3.7rem] font-medium leading-[.91] text-[#f2ead9] sm:text-7xl lg:text-[5.8rem]">Every world<br/>begins with a <span class="italic text-[#d7b878]">whisper.</span></h1>
+          <p class="mt-8 max-w-lg text-base leading-8 text-[#aab6a8] sm:text-lg">A little corner beneath the branches, where stories find their readers, melodies find their listeners, and poems find a place to bloom.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#discover" class="btn-primary inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold">Wander through the grove <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+            <button data-open-upload class="btn-ghost inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-semibold"><i data-lucide="feather" class="h-4 w-4"></i> Plant your first creation</button>
+          </div>
+          <div class="mt-12 flex items-center gap-5 border-t border-white/[.08] pt-6 sm:mt-16">
+            <div class="flex -space-x-2">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101b17] bg-[#806d50] text-[10px] font-bold text-white">A</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101b17] bg-[#506e5a] text-[10px] font-bold text-white">M</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101b17] bg-[#7b667a] text-[10px] font-bold text-white">L</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#101b17] bg-[#9b8053] text-[10px] font-bold text-white">R</span>
+            </div>
+            <p class="text-xs leading-5 text-[#8f9c8e]">A growing grove of <span class="text-[#e4d5b6]">dreamers & makers</span><br/>making room for the next tale.</p>
+          </div>
+        </div>
+
+        <!-- Original decorative tree illustration -->
+        <div class="relative mx-auto mt-4 h-[440px] w-full max-w-[600px] sm:h-[550px] lg:mt-0 lg:h-[610px]">
+          <div class="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d7b878]/[.10] sm:h-[530px] sm:w-[530px]"></div>
+          <div class="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#d7b878]/[.14] sm:h-[455px] sm:w-[455px]"></div>
+          <div class="absolute inset-x-0 bottom-2 top-0 flex items-center justify-center">
+            <svg class="tree-art h-full w-full max-w-[570px]" viewBox="0 0 600 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="An enchanted tree with glowing golden leaves" role="img">
+              <defs>
+                <radialGradient id="canopy" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 240) rotate(90) scale(235 240)"><stop stop-color="#6D8A61" stop-opacity=".58"/><stop offset=".58" stop-color="#365C43" stop-opacity=".72"/><stop offset="1" stop-color="#1C3528" stop-opacity="0"/></radialGradient>
+                <linearGradient id="trunk" x1="300" y1="300" x2="300" y2="590" gradientUnits="userSpaceOnUse"><stop stop-color="#9B8054"/><stop offset="1" stop-color="#443C2C"/></linearGradient>
+                <linearGradient id="branch" x1="170" y1="160" x2="410" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#9D9669"/><stop offset="1" stop-color="#4B6749"/></linearGradient>
+                <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <circle cx="300" cy="245" r="220" fill="url(#canopy)"/>
+              <g opacity=".75" stroke="url(#branch)" stroke-width="13" stroke-linecap="round">
+                <path d="M302 575C292 467 307 384 297 295C292 236 251 199 205 147"/>
+                <path d="M300 385C353 322 397 258 413 170"/>
+                <path d="M294 322C245 293 192 264 145 211"/>
+                <path d="M308 455C361 417 405 388 462 346"/>
+                <path d="M299 270C320 222 340 174 333 118"/>
+                <path d="M291 414C240 388 201 357 175 318"/>
+              </g>
+              <path d="M273 592C290 507 279 444 291 375C300 323 277 278 292 224C309 280 329 321 316 385C306 454 325 525 334 592H273Z" fill="url(#trunk)" opacity=".95"/>
+              <g fill="#4A704C" opacity=".82">
+                <ellipse cx="300" cy="145" rx="92" ry="73"/><ellipse cx="221" cy="190" rx="103" ry="78"/><ellipse cx="385" cy="198" rx="105" ry="83"/><ellipse cx="177" cy="263" rx="85" ry="68"/><ellipse cx="420" cy="275" rx="88" ry="70"/><ellipse cx="297" cy="247" rx="120" ry="92"/>
+              </g>
+              <g fill="#77966A" opacity=".55">
+                <circle cx="216" cy="130" r="49"/><circle cx="302" cy="91" r="48"/><circle cx="386" cy="133" r="52"/><circle cx="126" cy="224" r="39"/><circle cx="466" cy="226" r="42"/><circle cx="250" cy="260" r="55"/><circle cx="362" cy="255" r="54"/>
+              </g>
+              <g fill="#D6B875" filter="url(#glow)">
+                <circle cx="204" cy="157" r="3.2"/><circle cx="254" cy="94" r="2.5"/><circle cx="340" cy="75" r="3"/><circle cx="400" cy="153" r="3.4"/><circle cx="460" cy="264" r="2.6"/><circle cx="156" cy="270" r="2.8"/><circle cx="271" cy="222" r="3"/><circle cx="365" cy="220" r="2.4"/><circle cx="324" cy="315" r="2.5"/><circle cx="232" cy="327" r="2.3"/><circle cx="418" cy="352" r="2.5"/>
+              </g>
+              <g fill="#E8D29B" opacity=".9">
+                <path d="M181 105C195 88 205 90 206 108C193 115 185 114 181 105Z"/><path d="M376 95C392 82 402 88 397 104C387 110 379 106 376 95Z"/><path d="M443 184C457 170 467 177 460 191C450 197 444 193 443 184Z"/><path d="M131 198C145 185 154 191 148 205C138 210 132 207 131 198Z"/><path d="M287 48C300 35 310 41 305 55C295 60 289 57 287 48Z"/>
+              </g>
+              <path d="M145 570C220 543 382 543 459 570" stroke="#D7B878" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/>
+              <g fill="#D7B878" opacity=".5"><path d="M102 490l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z"/><path d="M485 425l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/><path d="M482 126l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></g>
+            </svg>
+          </div>
+          <div class="float-one glass absolute left-0 top-[16%] flex items-center gap-3 rounded-2xl p-3 sm:left-1">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d7b878]/10 text-[#d7b878]"><i data-lucide="book-open" class="h-5 w-5"></i></span>
+            <div><p class="font-display text-lg leading-5 text-[#eee4ce]">The written word</p><p class="mt-1 text-[10px] text-[#9eaa9d]">Worlds waiting to unfold</p></div>
+          </div>
+          <div class="float-two glass absolute right-0 top-[43%] flex items-center gap-3 rounded-2xl p-3 sm:right-0">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8eaa8a]/10 text-[#a8c29d]"><i data-lucide="audio-waveform" class="h-5 w-5"></i></span>
+            <div><p class="font-display text-lg leading-5 text-[#eee4ce]">A song in the leaves</p><p class="mt-1 text-[10px] text-[#9eaa9d]">Listen a little closer</p></div>
+          </div>
+          <div class="float-three glass absolute bottom-[8%] left-[19%] flex items-center gap-3 rounded-2xl p-3 sm:left-[22%]">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#bd9eaa]/10 text-[#d2b2c0]"><i data-lucide="feather" class="h-5 w-5"></i></span>
+            <div><p class="font-display text-lg leading-5 text-[#eee4ce]">Little verses</p><p class="mt-1 text-[10px] text-[#9eaa9d]">For the things unsaid</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="gold-line relative z-10 mx-auto max-w-7xl"></div>
+    </section>
+
+    <!-- Discover / cards -->
+    <section id="discover" class="relative px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><div class="mb-4 flex items-center gap-3"><span class="leaf-dash"></span><span class="eyebrow">Find your next favourite</span></div>
+            <h2 class="display-title text-5xl font-medium text-[#f0e9d8] sm:text-6xl">What will you <span class="italic text-[#d7b878]">discover?</span></h2>
+            <p class="mt-4 max-w-xl text-sm leading-7 text-[#9eaa9d] sm:text-base">Follow a winding path into new worlds. Every creation here has a little magic tucked inside.</p>
+          </div>
+          <a href="#collections" class="group inline-flex items-center gap-2 pb-1 text-sm text-[#d7b878]">Explore all collections <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1"></i></a>
+        </div>
+
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+          <a href="#collections" class="category-card soft-border group relative overflow-hidden rounded-[26px] bg-[#172720] p-7 sm:p-8">
+            <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#78926b]/10 blur-2xl transition group-hover:bg-[#78926b]/20"></div>
+            <div class="relative z-10"><span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#a4bd91]/20 bg-[#819777]/10 text-[#a9c09b]"><i data-lucide="book-open" class="h-6 w-6"></i></span>
+              <p class="eyebrow mt-8">01 · The library</p><h3 class="display-title mt-2 text-4xl text-[#f0e9d8]">Tales & <span class="italic text-[#a9c09b]">legends</span></h3><p class="mt-3 max-w-xs text-sm leading-6 text-[#9eaa9d]">Step into enchanted kingdoms, ancient forests and impossible adventures.</p>
+              <div class="mt-8 flex items-center justify-between"><span class="text-xs text-[#819084]">Stories & chapters</span><span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#d7b878] transition group-hover:bg-[#d7b878] group-hover:text-[#172720]"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span></div>
+            </div>
+          </a>
+          <a href="#collections" class="category-card soft-border group relative overflow-hidden rounded-[26px] bg-[#172720] p-7 sm:p-8">
+            <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#b48a60]/10 blur-2xl transition group-hover:bg-[#b48a60]/20"></div>
+            <div class="relative z-10"><span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d7b878]/20 bg-[#d7b878]/10 text-[#d7b878]"><i data-lucide="audio-lines" class="h-6 w-6"></i></span>
+              <p class="eyebrow mt-8">02 · The sound grove</p><h3 class="display-title mt-2 text-4xl text-[#f0e9d8]">Songs & <span class="italic text-[#d7b878]">soundscapes</span></h3><p class="mt-3 max-w-xs text-sm leading-6 text-[#9eaa9d]">Hear the quiet magic of original music, dreamy melodies and sound.</p>
+              <div class="mt-8 flex items-center justify-between"><span class="text-xs text-[#819084]">Music & audio</span><span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#d7b878] transition group-hover:bg-[#d7b878] group-hover:text-[#172720]"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span></div>
+            </div>
+          </a>
+          <a href="#collections" class="category-card soft-border group relative overflow-hidden rounded-[26px] bg-[#172720] p-7 sm:p-8">
+            <div class="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#b48a9c]/10 blur-2xl transition group-hover:bg-[#b48a9c]/20"></div>
+            <div class="relative z-10"><span class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#bd9eaa]/20 bg-[#bd9eaa]/10 text-[#d2b2c0]"><i data-lucide="feather" class="h-6 w-6"></i></span>
+              <p class="eyebrow mt-8">03 · The quiet meadow</p><h3 class="display-title mt-2 text-4xl text-[#f0e9d8]">Poems & <span class="italic text-[#d2b2c0]">fragments</span></h3><p class="mt-3 max-w-xs text-sm leading-6 text-[#9eaa9d]">Small verses, soft thoughts and words that stay with you.</p>
+              <div class="mt-8 flex items-center justify-between"><span class="text-xs text-[#819084]">Poetry & words</span><span class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#d7b878] transition group-hover:bg-[#d7b878] group-hover:text-[#172720]"><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured creations -->
+    <section id="collections" class="border-y border-white/[.06] bg-[#0d1712] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><div class="mb-4 flex items-center gap-3"><span class="leaf-dash"></span><span class="eyebrow">Fresh from the branches</span></div><h2 class="display-title text-5xl font-medium text-[#f0e9d8] sm:text-6xl">A few things <span class="italic text-[#d7b878]">to linger on.</span></h2></div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter creations">
+            <button class="filter-btn active rounded-full px-4 py-2 text-xs" data-filter="all">All creations</button>
+            <button class="filter-btn rounded-full px-4 py-2 text-xs" data-filter="story">Stories</button>
+            <button class="filter-btn rounded-full px-4 py-2 text-xs" data-filter="music">Music</button>
+            <button class="filter-btn rounded-full px-4 py-2 text-xs" data-filter="poem">Poems</button>
+          </div>
+        </div>
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-sm text-[#849184]">Handpicked sparks from the community.</p>
+          <label class="relative block w-full sm:w-64"><i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#829082]"></i><input id="searchInput" type="search" placeholder="Search the grove..." class="input-dark rounded-full py-3 pl-11 pr-4 text-xs" aria-label="Search creations" /></label>
+        </div>
+
+        <div id="workGrid" class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="work-card soft-border overflow-hidden rounded-[22px] bg-[#172720]" data-type="story" data-search="the lantern keeper fantasy story">
+            <div class="relative flex h-48 items-end overflow-hidden bg-[radial-gradient(circle_at_55%_35%,rgba(220,174,99,.35),transparent_25%),linear-gradient(145deg,#263c30,#111e18)] p-6">
+              <div class="absolute -right-8 -top-12 h-48 w-48 rounded-full border border-[#d7b878]/20"></div><div class="absolute right-10 top-7 h-28 w-28 rounded-full border border-[#d7b878]/10"></div>
+              <div class="absolute bottom-0 left-1/2 h-28 w-24 -translate-x-1/2 rounded-t-full bg-[#0b1711]/80 blur-[1px]"></div><div class="absolute bottom-0 left-[28%] h-20 w-3 rotate-12 bg-[#0b1711]"></div><div class="absolute bottom-0 right-[27%] h-24 w-3 -rotate-12 bg-[#0b1711]"></div>
+              <span class="relative z-10 rounded-full border border-[#d7b878]/30 bg-[#101b17]/65 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-[#e0c48b]">Fantasy · Short story</span>
+            </div>
+            <div class="p-6"><div class="flex items-center justify-between text-[10px] text-[#829082]"><span>By Elowen W.</span><span>8 min read</span></div><h3 class="display-title mt-3 text-3xl text-[#f0e9d8]">The Lantern Keeper</h3><p class="mt-2 line-clamp-2 text-sm leading-6 text-[#9eaa9d]">At the edge of the oldest wood, one small light keeps the forgotten paths alive.</p><div class="mt-6 flex items-center justify-between border-t border-white/[.07] pt-4"><span class="text-xs text-[#819084]">A tale of quiet courage</span><button class="read-btn inline-flex items-center gap-2 text-xs font-semibold text-[#d7b878]" data-title="The Lantern Keeper" data-description="At the edge of the oldest wood, one small light keeps the forgotten paths alive. This is a sample preview card for your future story collection.">Read excerpt <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button></div></div>
+          </article>
+
+          <article class="work-card soft-border overflow-hidden rounded-[22px] bg-[#172720]" data-type="music" data-search="mosslight lullaby ambient music">
+            <div class="relative flex h-48 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(173,151,105,.25),transparent_45%),linear-gradient(145deg,#344339,#131e19)]">
+              <div class="absolute h-36 w-36 rounded-full border border-[#d7b878]/15"></div><div class="absolute h-24 w-24 rounded-full border border-[#d7b878]/20"></div>
+              <div class="relative flex h-16 w-16 items-center justify-center rounded-full border border-[#d7b878]/40 bg-[#d7b878]/10 text-[#e7cd97] shadow-[0_0_50px_rgba(215,184,120,.16)]"><i data-lucide="play" class="ml-1 h-6 w-6"></i></div>
+              <div class="absolute bottom-6 left-7 right-7 flex h-7 items-center justify-center gap-1 opacity-60"> <span class="h-2 w-1 rounded-full bg-[#d7b878]"></span><span class="h-5 w-1 rounded-full bg-[#d7b878]"></span><span class="h-3 w-1 rounded-full bg-[#d7b878]"></span><span class="h-7 w-1 rounded-full bg-[#d7b878]"></span><span class="h-4 w-1 rounded-full bg-[#d7b878]"></span><span class="h-6 w-1 rounded-full bg-[#d7b878]"></span><span class="h-2 w-1 rounded-full bg-[#d7b878]"></span><span class="h-4 w-1 rounded-full bg-[#d7b878]"></span><span class="h-6 w-1 rounded-full bg-[#d7b878]"></span><span class="h-3 w-1 rounded-full bg-[#d7b878]"></span><span class="h-5 w-1 rounded-full bg-[#d7b878]"></span><span class="h-2 w-1 rounded-full bg-[#d7b878]"></span></div>
+              <span class="absolute left-6 top-6 rounded-full border border-[#d7b878]/30 bg-[#101b17]/65 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-[#e0c48b]">Ambient · Instrumental</span>
+            </div>
+            <div class="p-6"><div class="flex items-center justify-between text-[10px] text-[#829082]"><span>By Rowan Vale</span><span>3:42</span></div><h3 class="display-title mt-3 text-3xl text-[#f0e9d8]">Mosslight Lullaby</h3><p class="mt-2 text-sm leading-6 text-[#9eaa9d]">A gentle soundscape for wandering through a forest after the rain.</p><div class="mt-6 flex items-center justify-between border-t border-white/[.07] pt-4"><span class="text-xs text-[#819084]">Close your eyes & listen</span><button class="read-btn inline-flex items-center gap-2 text-xs font-semibold text-[#d7b878]" data-title="Mosslight Lullaby" data-description="A gentle soundscape for wandering through a forest after the rain. Audio playback is a placeholder in this homepage concept.">Listen preview <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button></div></div>
+          </article>
+
+          <article class="work-card soft-border overflow-hidden rounded-[22px] bg-[#172720]" data-type="poem" data-search="where wildflowers sleep poetry poem">
+            <div class="relative flex h-48 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_65%,rgba(171,133,154,.23),transparent_42%),linear-gradient(145deg,#383842,#171d1b)] p-8">
+              <div class="absolute left-10 top-8 h-24 w-24 rounded-full border border-[#c9a5b9]/20"></div><div class="absolute bottom-4 right-8 h-32 w-32 rounded-full border border-[#c9a5b9]/10"></div>
+              <div class="relative max-w-[250px] text-center"><i data-lucide="sparkles" class="mx-auto mb-3 h-4 w-4 text-[#d6b5c5]"></i><p class="display-title text-3xl italic leading-8 text-[#ebdce5]">“Even the dusk<br/>knows how to bloom.”</p><div class="mx-auto mt-4 h-px w-12 bg-[#bd9eaa]/60"></div></div>
+              <span class="absolute bottom-5 left-6 rounded-full border border-[#bd9eaa]/30 bg-[#101b17]/65 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-[#d9b9c9]">Poetry · Reflection</span>
+            </div>
+            <div class="p-6"><div class="flex items-center justify-between text-[10px] text-[#829082]"><span>By Mira Sol</span><span>2 min read</span></div><h3 class="display-title mt-3 text-3xl text-[#f0e9d8]">Where Wildflowers Sleep</h3><p class="mt-2 text-sm leading-6 text-[#9eaa9d]">A soft reminder that even the quietest seasons have something to give.</p><div class="mt-6 flex items-center justify-between border-t border-white/[.07] pt-4"><span class="text-xs text-[#819084]">A moment of stillness</span><button class="read-btn inline-flex items-center gap-2 text-xs font-semibold text-[#d7b878]" data-title="Where Wildflowers Sleep" data-description="A soft reminder that even the quietest seasons have something to give. This is a sample preview for the poetry section.">Read poem <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i></button></div></div>
+          </article>
+        </div>
+        <p id="noResults" class="hidden py-12 text-center text-sm text-[#9eaa9d]">No creations found. Try another search or filter.</p>
+        <div class="mt-12 text-center"><button data-open-upload class="btn-ghost inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold"><i data-lucide="plus" class="h-4 w-4"></i> Add something to the grove</button></div>
+      </div>
+    </section>
+
+    <!-- Community / about -->
+    <section id="about" class="relative overflow-hidden px-5 py-24 sm:px-8 md:py-32 lg:px-10">
+      <div class="absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#45654a]/10 blur-3xl"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
+        <div><div class="mb-4 flex items-center gap-3"><span class="leaf-dash"></span><span class="eyebrow">A place to belong</span></div><h2 class="display-title max-w-xl text-5xl font-medium leading-[.98] text-[#f0e9d8] sm:text-6xl">Not just a place to share. <span class="italic text-[#d7b878]">A place to grow.</span></h2><p class="mt-6 max-w-xl text-sm leading-8 text-[#9eaa9d] sm:text-base">Evergrove is imagined as a calm creative home: a space for new voices, unfinished ideas, strange little worlds and the people who love to explore them.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><span class="rounded-full border border-white/10 px-4 py-2 text-xs text-[#bdc6b8]">✦ Be curious</span><span class="rounded-full border border-white/10 px-4 py-2 text-xs text-[#bdc6b8]">✦ Share kindly</span><span class="rounded-full border border-white/10 px-4 py-2 text-xs text-[#bdc6b8]">✦ Make a little magic</span></div>
+        </div>
+        <div class="glass relative overflow-hidden rounded-[28px] p-8 sm:p-10">
+          <div class="absolute -right-16 -top-16 h-52 w-52 rounded-full border border-[#d7b878]/10"></div><div class="absolute -right-5 -top-5 h-32 w-32 rounded-full border border-[#d7b878]/10"></div>
+          <div class="relative"><span class="eyebrow">A note from the grove</span><p class="display-title mt-6 text-4xl leading-[1.05] text-[#eee5d2] sm:text-[2.8rem]">“There is room beneath these branches for every story you carry.”</p><div class="mt-8 flex items-center gap-3"><span class="h-px w-10 bg-[#d7b878]/70"></span><span class="text-xs uppercase tracking-[.18em] text-[#b7a77f]">The Evergrove invitation</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[.07] bg-[#0b1411] px-5 py-10 sm:px-8 lg:px-10">
+    <div class="mx-auto flex max-w-7xl flex-col gap-7 md:flex-row md:items-center md:justify-between">
+      <a href="#home" class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#d7b878]/30 text-[#d7b878]"><i data-lucide="trees" class="h-4 w-4"></i></span><span class="font-display text-2xl text-[#f0e9d8]">evergrove<span class="text-[#d7b878]">.</span></span></a>
+      <p class="max-w-md text-xs leading-6 text-[#788579]">A little space for the things we dream, write, compose and create. Made for curious minds.</p>
+      <div class="flex items-center gap-5 text-xs text-[#9eaa9d]"><a href="#discover" class="transition hover:text-[#d7b878]">Discover</a><a href="#collections" class="transition hover:text-[#d7b878]">Collections</a><a href="#home" class="transition hover:text-[#d7b878]">Back to top ↑</a></div>
+    </div>
+    <div class="mx-auto mt-8 max-w-7xl border-t border-white/[.06] pt-5 text-[10px] tracking-wide text-[#617064]">© <span id="year"></span> Evergrove. A home for imagined worlds.</div>
+  </footer>
+
+  <!-- Upload modal (front-end demo) -->
+  <div id="uploadModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal-panel soft-border my-auto w-full max-w-xl rounded-[26px] bg-[#172720] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4"><div><p class="eyebrow">Leave a little magic here</p><h2 id="uploadTitle" class="display-title mt-2 text-4xl text-[#f0e9d8]">Plant your creation.</h2><p class="mt-2 text-sm leading-6 text-[#9eaa9d]">Add a story, a song or a poem to the grove.</p></div><button id="closeModal" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#c6cfbf] transition hover:bg-white/5" aria-label="Close upload form"><i data-lucide="x" class="h-5 w-5"></i></button></div>
+      <form id="uploadForm" class="mt-7 space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2"><label class="block"><span class="mb-2 block text-xs font-semibold text-[#d5d9cd]">What are you sharing?</span><select id="workType" class="input-dark" required><option value="story">Fantasy story</option><option value="music">Music / audio</option><option value="poem">Poem</option></select></label><label class="block"><span class="mb-2 block text-xs font-semibold text-[#d5d9cd]">Creator name</span><input id="creatorName" class="input-dark" placeholder="Your name or pen name" required maxlength="40" /></label></div>
+        <label class="block"><span class="mb-2 block text-xs font-semibold text-[#d5d9cd]">Title</span><input id="workTitle" class="input-dark" placeholder="Give your creation a name" required maxlength="70" /></label>
+        <label class="block"><span class="mb-2 block text-xs font-semibold text-[#d5d9cd]">A little description</span><textarea id="workDescription" class="input-dark min-h-[95px] resize-y" placeholder="Tell the grove what your creation is about..." maxlength="220"></textarea></label>
+        <label class="block"><span class="mb-2 block text-xs font-semibold text-[#d5d9cd]">Choose a file <span class="font-normal text-[#788579]">(optional in this demo)</span></span><input id="workFile" type="file" accept=".txt,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.flac,.jpg,.jpeg,.png,.webp" class="block w-full cursor-pointer rounded-xl border border-dashed border-[#d7b878]/30 bg-[#0e1914] px-4 py-4 text-xs text-[#9eaa9d] file:mr-4 file:rounded-full file:border-0 file:bg-[#d7b878]/15 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#e6d3a8]" /></label>
+        <p class="rounded-xl border border-[#d7b878]/15 bg-[#d7b878]/[.05] px-4 py-3 text-[11px] leading-5 text-[#b6ae98]"><i data-lucide="info" class="mr-1 inline h-3.5 w-3.5 text-[#d7b878]"></i> This is a front-end preview. It adds a sample card to this page only; a server or storage service is needed for real uploads.</p>
+        <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end"><button type="button" id="cancelUpload" class="btn-ghost rounded-full px-6 py-3 text-sm font-semibold">Maybe later</button><button type="submit" class="btn-primary rounded-full px-7 py-3 text-sm font-bold">Add to the grove ↗</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview dialog -->
+  <div id="previewModal" class="modal-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-panel soft-border w-full max-w-md rounded-[24px] bg-[#172720] p-7"><div class="flex items-center justify-between"><span class="eyebrow">A little glimpse</span><button id="closePreview" class="rounded-full p-2 text-[#c6cfbf] hover:bg-white/5" aria-label="Close preview"><i data-lucide="x" class="h-5 w-5"></i></button></div><h2 id="previewTitle" class="display-title mt-5 text-4xl text-[#f0e9d8]"></h2><p id="previewDescription" class="mt-4 text-sm leading-7 text-[#aab6a8]"></p><button id="previewDone" class="btn-primary mt-7 rounded-full px-6 py-3 text-sm font-bold">Back to the grove</button></div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 z-[70] hidden -translate-x-1/2 rounded-full border border-[#d7b878]/25 bg-[#1d3025] px-5 py-3 text-center text-xs text-[#efe3c9] shadow-xl" role="status"></div>
+
+  <script>
+    // Render Lucide icons from the CDN.
+    if (window.lucide) lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const uploadModal = document.getElementById('uploadModal');
+    const previewModal = document.getElementById('previewModal');
+    const toast = document.getElementById('toast');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let activeFilter = 'all';
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+    }
+    function openModal(modal) {
+      modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal) {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      if (uploadModal.classList.contains('hidden') && previewModal.classList.contains('hidden')) document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-open-upload]').forEach(button => button.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+      openModal(uploadModal); setTimeout(() => document.getElementById('workTitle').focus(), 80);
+    }));
+    document.getElementById('closeModal').addEventListener('click', () => closeModal(uploadModal));
+    document.getElementById('cancelUpload').addEventListener('click', () => closeModal(uploadModal));
+    document.getElementById('closePreview').addEventListener('click', () => closeModal(previewModal));
+    document.getElementById('previewDone').addEventListener('click', () => closeModal(previewModal));
+    [uploadModal, previewModal].forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) closeModal(modal); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(uploadModal); closeModal(previewModal); } });
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden'); menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuBtn.innerHTML = isOpen ? '<i data-lucide="menu" class="h-5 w-5"></i>' : '<i data-lucide="x" class="h-5 w-5"></i>';
+      if (window.lucide) lucide.createIcons();
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.innerHTML='<i data-lucide="menu" class="h-5 w-5"></i>'; if(window.lucide)lucide.createIcons(); }));
+
+    function filterWorks() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = [...document.querySelectorAll('#workGrid .work-card')];
+      let visible = 0;
+      cards.forEach(card => {
+        const typeMatch = activeFilter === 'all' || card.dataset.type === activeFilter;
+        const textMatch = (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(query);
+        const show = typeMatch && textMatch;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      document.getElementById('noResults').classList.toggle('hidden', visible !== 0);
+    }
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(btn => btn.classList.toggle('active', btn === button));
+      filterWorks();
+    }));
+    document.getElementById('searchInput').addEventListener('input', filterWorks);
+
+    function openPreview(title, description) {
+      document.getElementById('previewTitle').textContent = title;
+      document.getElementById('previewDescription').textContent = description;
+      openModal(previewModal);
+    }
+    document.querySelectorAll('.read-btn').forEach(button => button.addEventListener('click', () => openPreview(button.dataset.title, button.dataset.description)));
+
+    document.getElementById('uploadForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const type = document.getElementById('workType').value;
+      const creator = document.getElementById('creatorName').value.trim();
+      const title = document.getElementById('workTitle').value.trim();
+      const description = document.getElementById('workDescription').value.trim() || 'A new creation has taken root in the grove.';
+      const file = document.getElementById('workFile').files[0];
+      if (!creator || !title) return;
+
+      const themes = {
+        story: { label: 'Fantasy · New story', icon: 'book-open', color: 'text-[#a9c09b]', bg: 'from-[#344a36] to-[#14231a]', tag: 'Story' },
+        music: { label: 'Music · New sound', icon: 'audio-lines', color: 'text-[#e0c48b]', bg: 'from-[#514634] to-[#19251d]', tag: 'Music' },
+        poem: { label: 'Poetry · New verse', icon: 'feather', color: 'text-[#d2b2c0]', bg: 'from-[#493a48] to-[#17211d]', tag: 'Poem' }
+      };
+      const theme = themes[type];
+      const card = document.createElement('article');
+      card.className = 'work-card soft-border overflow-hidden rounded-[22px] bg-[#172720]';
+      card.dataset.type = type; card.dataset.search = (title + ' ' + description + ' ' + creator).toLowerCase();
+      const art = document.createElement('div'); art.className = `relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${theme.bg}`;
+      const artCircle = document.createElement('div'); artCircle.className = 'absolute h-36 w-36 rounded-full border border-[#d7b878]/20';
+      const artIcon = document.createElement('i'); artIcon.setAttribute('data-lucide', theme.icon); artIcon.className = `relative h-10 w-10 ${theme.color}`;
+      const tag = document.createElement('span'); tag.className = 'absolute bottom-5 left-6 rounded-full border border-[#d7b878]/30 bg-[#101b17]/65 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-[#e0c48b]'; tag.textContent = theme.label;
+      art.append(artCircle, artIcon, tag);
+      const content = document.createElement('div'); content.className = 'p-6';
+      const meta = document.createElement('div'); meta.className = 'flex items-center justify-between text-[10px] text-[#829082]';
+      const by = document.createElement('span'); by.textContent = `By ${creator}`;
+      const recently = document.createElement('span'); recently.textContent = file ? 'File selected' : 'Just added'; meta.append(by, recently);
+      const heading = document.createElement('h3'); heading.className = 'display-title mt-3 text-3xl text-[#f0e9d8]'; heading.textContent = title;
+      const para = document.createElement('p'); para.className = 'mt-2 text-sm leading-6 text-[#9eaa9d]'; para.textContent = description;
+      const bottom = document.createElement('div'); bottom.className = 'mt-6 flex items-center justify-between border-t border-white/[.07] pt-4';
+      const note = document.createElement('span'); note.className = 'text-xs text-[#819084]'; note.textContent = 'A new spark in the grove';
+      const view = document.createElement('button'); view.className = 'read-btn inline-flex items-center gap-2 text-xs font-semibold text-[#d7b878]'; view.textContent = 'View preview ↗';
+      view.addEventListener('click', () => openPreview(title, description));
+      bottom.append(note, view); content.append(meta, heading, para, bottom); card.append(art, content);
+      document.getElementById('workGrid').prepend(card);
+      document.getElementById('uploadForm').reset();
+      activeFilter = 'all'; document.querySelectorAll('[data-filter]').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === 'all'));
+      document.getElementById('searchInput').value = ''; filterWorks();
+      closeModal(uploadModal); showToast('Your creation has been added to this page preview.');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => showToast('Sign-in can be connected when you add your user system.'));
+  </script>
+</body>
+</html>
